@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Sunday List</title>
+    <style>
+      body { font-family:sans-serif; margin-top:30px;}
+      #itemInput { width:180px;}
+      .removeBtn {background:rgb(210,40,40); color:#fff; border:0; padding:2px 8px; margin-left:8px;}
+      ul {padding-left:10px;}
+    </style>
+  </head>
+  <body>
+    <h3>Things To Do Sunday!</h3>
+    <input type="text" id="itemInput" placeholder="Add item here">
+    <button onclick="addItem()">Add Item</button>
+
+    <ul id="list">
+      
+    </ul>
+
+    <script>
+      
+      function addItem() {
+        var box = document.getElementById("itemInput");
+        var text = box.value;
+
+        
+        if(text.trim()==""){
+          alert("Please enter some text");
+          return;
+        }
+
+       
+        var li = document.createElement("li");
+        li.innerText = text;
+
+       
+        var delBtn = document.createElement("button");
+        delBtn.innerText = "delete";
+        delBtn.className = "removeBtn";
+        delBtn.onclick = function() {
+         
+          li.remove();
+        }
+
+        li.appendChild(delBtn);
+
+        document.getElementById("list").appendChild(li);
+
+        
+        box.value = "";
+      }
+
+      
+    </script>
+  </body>
+</html>
